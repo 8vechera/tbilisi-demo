@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- метки в двойных фигурных скобках — язык и строки словаря по умолчанию (en): vite.config.ts → htmlI18nPlugin;
+     дальше язык ведёт приложение (createAppI18n: выбор пользователя → язык Telegram → en) -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- спек-демо: закрыто от поисковиков (вместе с public/robots.txt) -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#FAF6F1" />
+    <meta name="description" content="Long-term rentals in Tbilisi: districts, prices in USD and GEL, bedrooms. Demo catalogue." />
+    <title>Flats for rent in Tbilisi</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <!-- Тема до первого кадра (без вспышки светлой): в Telegram — по фону из параметров запуска, в браузере —
+         prefers-color-scheme. Дальше тему ведёт src/theme.ts (colorScheme Telegram / смена системной темы). -->
+    <script>
+      (function () {
+        var dark = false;
+        try {
+          dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var m = /[#&]tgWebAppThemeParams=([^&]*)/.exec(location.hash);
+          var raw = m ? decodeURIComponent(m[1]) : null;
+          if (!raw) {
+            var saved = JSON.parse(sessionStorage.getItem('__telegram__initParams') || 'null');
+            raw = saved && saved.tgWebAppThemeParams;
+          }
+          var bg = raw ? JSON.parse(raw).bg_color : null;
+          if (bg && /^#[0-9a-f]{6}$/i.test(bg)) {
+            var n = parseInt(bg.slice(1), 16);
+            dark = ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 < 128;
+          }
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      })();
+    </script>
+    <!-- Telegram SDK — только в Telegram (tgWebAppData в hash или в sessionStorage SDK); main.tsx ждёт __tgSdk.
+         Telegram.WebApp уже есть (эмулятор в dev) — настоящий SDK не грузим. -->
+    <script>
+      (function () {
+        if (window.Telegram && window.Telegram.WebApp) return;
+        var tg = /[#&]tgWebAppData=/.test(location.hash);
+        try {
+          tg = tg || (sessionStorage.getItem('__telegram__initParams') || '').indexOf('"tgWebAppData"') !== -1;
+        } catch (e) {}
+        if (!tg) return;
+        window.__tgSdk = new Promise(function (resolve) {
+          var s = document.createElement('script');
+          s.src = 'https://telegram.org/js/telegram-web-app.js';
+          s.onload = s.onerror = resolve;
+          document.head.appendChild(s);
+        });
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-BJhGm87y.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-LWDKXIj-.css">
+    <link rel="preconnect" href="https://pfobshujmcifkktihnta.supabase.co" crossorigin="anonymous">
+    <link rel="preconnect" href="https://pfobshujmcifkktihnta.supabase.co">
+    <link rel="preload" href="https://pfobshujmcifkktihnta.supabase.co/rest/v1/listings?select=id%2Cdeal_type%2Cprice_usd%2Cbedrooms%2Carea_m2%2Cfloor%2Cfloors_total%2Cdistrict%2Caddress%2Clat%2Clng%2Clocation_precision%2Clocation_radius_m%2Crenovation%2Cnew_building%2Cpets_allowed%2Cparking%2Cmin_term_months%2Ccommission_pct%2Cdescription%2Clisted_at%2Clisting_photos%28position%2Cpath%2Cw%2Ch%29&amp;status=eq.published&amp;listing_photos.order=position.asc&amp;order=listed_at.desc%2Cid.desc&amp;limit=1000&amp;offset=0&amp;apikey=sb_publishable_c_mmH35qyWzR-fG1IX0S-w_gD7JfIU0" as="fetch" crossorigin="anonymous">
+    <link rel="modulepreload" crossorigin="" href="./assets/supabase-CKfDBY_n.js">
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Turn on JavaScript to see the catalogue.</noscript>
+  </body>
+</html>
